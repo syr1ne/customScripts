@@ -73,3 +73,18 @@ then
   echo -e "${RED} ==> flatpak repair completed ${NC}"
   echo ""
 fi
+
+# aptitude
+if command -v aptitude &> /dev/null
+then
+  echo ""
+  echo -e "${BLUE} [+] aptitude found ${NC}"
+  echo -e "${BLUE} [+] updating packages using aptitude... ${NC}"
+  sudo aptitude update -y 
+  sudo aptitude full-upgrade -y
+  echo -e "${RED} ==>  aptitude update completed! ${NC}"
+  echo -e "${BLUE} [+] removing useless packages... ${NC}"
+  sudo aptitude autoclean -y
+  echo -e "${RED} ==>  aptitude cleaning completed! ${NC}"
+  echo ""
+fi
